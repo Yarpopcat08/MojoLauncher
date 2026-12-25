@@ -78,6 +78,7 @@ jobs:
           # Build the launcher
           gradle :app_mojo:assembleFullDebug
           mv app_mojo/build/outputs/apk/full/debug/app_mojo-full-debug.apk out/app-debug-full.apk
+          ccache -s
 
       - name: Build Debug .apk (No runtime)
         run: |
