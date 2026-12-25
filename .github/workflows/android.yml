@@ -63,6 +63,7 @@ jobs:
         with:
           ccache-key-prefix: ccache_cache_1
           max-size: 1G
+          compiler-check: content
 
       - name: Create out directory
         run: mkdir out
