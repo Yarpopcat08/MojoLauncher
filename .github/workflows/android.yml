@@ -65,6 +65,9 @@ jobs:
           max-size: 1G
           compiler-check: content
 
+      - name: Clear CCache numbers
+        run: ccache -z
+
       - name: Create out directory
         run: mkdir out
       - name: Build Publishing .aab
@@ -79,6 +82,7 @@ jobs:
           gradle :app_mojo:assembleFullDebug
           mv app_mojo/build/outputs/apk/full/debug/app_mojo-full-debug.apk out/app-debug-full.apk
           ccache -s
+          du -sh .ccache
 
       - name: Build Debug .apk (No runtime)
         run: |
